@@ -1,0 +1,892 @@
+
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>불량 미남과 은밀한 한집살이</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=Gowun+Dodum&family=Jua&display=swap');
+
+:root {
+  --pink: #F6B7CB;
+  --pink-dark: #E98EAF;
+  --cream: #FFF0D5;
+  --yellow: #F4D96D;
+  --brown: #30252B;
+  --white: #FFFCF7;
+  --line: #30252B;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  background: var(--cream);
+  color: var(--brown);
+  font-family: 'Gowun Dodum', sans-serif;
+  line-height: 1.7;
+  word-break: keep-all;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.page {
+  width: 100%;
+  max-width: 1050px;
+  margin: auto;
+  overflow: hidden;
+  background: var(--white);
+  border-left: 1px solid rgba(48,37,43,.12);
+  border-right: 1px solid rgba(48,37,43,.12);
+}
+
+/* NAV */
+nav {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  display: flex;
+  justify-content: center;
+  gap: 35px;
+  padding: 13px 15px;
+  background: rgba(255,252,247,.94);
+  border-bottom: 2px solid var(--brown);
+  backdrop-filter: blur(8px);
+}
+
+nav a {
+  font-family: 'Jua', sans-serif;
+  font-size: 13px;
+  letter-spacing: 1px;
+  transition: color .2s;
+}
+
+nav a:hover {
+  color: var(--pink-dark);
+}
+
+/* COMMON */
+section {
+  padding: 85px 7%;
+  position: relative;
+}
+
+.section-label {
+  display: inline-block;
+  padding: 5px 13px;
+  background: var(--brown);
+  color: var(--cream);
+  font-family: Arial, sans-serif;
+  font-size: 11px;
+  font-weight: bold;
+  letter-spacing: 2px;
+  transform: rotate(-2deg);
+}
+
+.section-title {
+  margin: 15px 0 35px;
+  font-family: 'Jua', sans-serif;
+  font-size: clamp(30px, 5vw, 48px);
+  line-height: 1.2;
+  letter-spacing: -1px;
+}
+
+.section-title span {
+  color: var(--pink-dark);
+}
+
+.small-title {
+  margin: 0 0 13px;
+  font-family: 'Jua', sans-serif;
+  font-size: 21px;
+}
+
+.description {
+  font-size: 14px;
+  line-height: 1.9;
+}
+
+.tag {
+  display: inline-block;
+  margin: 3px 3px 3px 0;
+  padding: 3px 9px;
+  border: 1px solid var(--brown);
+  border-radius: 20px;
+  font-size: 11px;
+}
+
+/* COVER */
+#cover {
+  min-height: 690px;
+  padding: 45px 7% 65px;
+  background: var(--pink);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+}
+
+.cover-top {
+  font-family: Arial, sans-serif;
+  font-size: 11px;
+  font-weight: bold;
+  letter-spacing: 4px;
+}
+
+.cover-sticker {
+  display: inline-block;
+  margin: 18px 0 10px;
+  padding: 5px 15px;
+  background: var(--yellow);
+  border: 2px solid var(--brown);
+  border-radius: 50px;
+  font-family: 'Jua', sans-serif;
+  font-size: 13px;
+  transform: rotate(-4deg);
+}
+
+.cover-image {
+  width: min(100%, 570px);
+  margin: 10px auto 20px;
+  border: 3px solid var(--brown);
+  background: var(--cream);
+  box-shadow: 8px 8px 0 var(--brown);
+  overflow: hidden;
+}
+
+.cover-image img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.cover-title {
+  margin: 15px 0 5px;
+  font-family: 'Black Han Sans', sans-serif;
+  font-size: clamp(34px, 7vw, 65px);
+  line-height: 1.15;
+  letter-spacing: -2px;
+  text-shadow: 3px 3px 0 var(--cream);
+}
+
+.cover-subtitle {
+  margin-top: 13px;
+  font-family: 'Jua', sans-serif;
+  font-size: 15px;
+}
+
+.cover-bottom {
+  margin-top: 30px;
+  font-size: 11px;
+  letter-spacing: 2px;
+  font-weight: bold;
+}
+
+/* CHARACTER */
+#character {
+  background: var(--white);
+}
+
+.character-intro {
+  display: grid;
+  grid-template-columns: 1fr 1.1fr;
+  gap: 35px;
+  align-items: center;
+}
+
+.character-photo {
+  position: relative;
+  padding: 12px;
+  background: var(--cream);
+  border: 2px solid var(--brown);
+  box-shadow: 6px 6px 0 var(--pink);
+}
+
+.character-photo img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.photo-caption {
+  margin-top: 10px;
+  text-align: center;
+  font-family: 'Jua', sans-serif;
+  font-size: 13px;
+}
+
+.character-name {
+  font-family: 'Black Han Sans', sans-serif;
+  font-size: 39px;
+  line-height: 1.2;
+}
+
+.character-name small {
+  display: block;
+  margin-bottom: 8px;
+  font-family: Arial, sans-serif;
+  font-size: 11px;
+  letter-spacing: 3px;
+}
+
+.character-meta {
+  margin: 18px 0;
+  padding: 15px 0;
+  border-top: 1px dashed var(--brown);
+  border-bottom: 1px dashed var(--brown);
+  font-size: 13px;
+  line-height: 2;
+}
+
+.character-meta b {
+  display: inline-block;
+  width: 65px;
+  font-family: 'Jua', sans-serif;
+}
+
+.character-desc {
+  font-size: 13px;
+  line-height: 2;
+}
+
+.mode-title {
+  margin: 60px 0 20px;
+  text-align: center;
+  font-family: 'Jua', sans-serif;
+  font-size: 24px;
+}
+
+.mode-title span {
+  color: var(--pink-dark);
+}
+
+.mode-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+}
+
+.mode-card {
+  padding: 13px;
+  background: var(--cream);
+  border: 2px solid var(--brown);
+}
+
+.mode-card img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 1px solid var(--brown);
+}
+
+.mode-card h3 {
+  margin: 12px 0 4px;
+  font-family: 'Jua', sans-serif;
+  font-size: 19px;
+}
+
+.mode-card p {
+  margin: 0;
+  font-size: 12px;
+  line-height: 1.8;
+}
+
+.secret-note {
+  margin-top: 35px;
+  padding: 20px;
+  background: var(--pink);
+  border: 2px solid var(--brown);
+  text-align: center;
+  font-family: 'Jua', sans-serif;
+  font-size: 15px;
+}
+
+/* BACKGROUND */
+#background {
+  background: var(--cream);
+}
+
+.bg-block {
+  margin-top: 35px;
+  padding: 25px;
+  background: var(--white);
+  border: 2px solid var(--brown);
+  box-shadow: 5px 5px 0 var(--pink);
+}
+
+.bg-heading {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 15px;
+}
+
+.bg-number {
+  display: flex;
+  width: 38px;
+  height: 38px;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  background: var(--pink);
+  border: 2px solid var(--brown);
+  border-radius: 50%;
+  font-family: 'Jua', sans-serif;
+}
+
+.bg-heading h3 {
+  margin: 0;
+  font-family: 'Jua', sans-serif;
+  font-size: 23px;
+}
+
+.bg-block p {
+  font-size: 13px;
+  line-height: 2;
+}
+
+.bg-info {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin-top: 20px;
+}
+
+.info-cell {
+  padding: 13px;
+  background: var(--cream);
+  border: 1px dashed var(--brown);
+}
+
+.info-cell b {
+  display: block;
+  margin-bottom: 5px;
+  font-family: 'Jua', sans-serif;
+  font-size: 14px;
+}
+
+.info-cell span {
+  font-size: 12px;
+  line-height: 1.8;
+}
+
+.floor-list {
+  margin-top: 20px;
+  border-top: 1px solid var(--brown);
+}
+
+.floor {
+  display: grid;
+  grid-template-columns: 65px 1fr;
+  gap: 12px;
+  padding: 12px 5px;
+  border-bottom: 1px dashed rgba(48,37,43,.4);
+  font-size: 12px;
+}
+
+.floor b {
+  font-family: 'Jua', sans-serif;
+  font-size: 14px;
+}
+
+/* RELATIONSHIP */
+#relationship {
+  background: var(--pink);
+}
+
+.family-title {
+  margin: 40px 0 15px;
+  font-family: 'Jua', sans-serif;
+  font-size: 22px;
+}
+
+.family-card {
+  margin-bottom: 18px;
+  padding: 22px;
+  background: var(--white);
+  border: 2px solid var(--brown);
+}
+
+.family-card h3 {
+  margin: 0 0 5px;
+  font-family: 'Jua', sans-serif;
+  font-size: 20px;
+}
+
+.family-card .role {
+  margin-bottom: 12px;
+  color: #8D6675;
+  font-family: Arial, sans-serif;
+  font-size: 10px;
+  font-weight: bold;
+  letter-spacing: 1px;
+}
+
+.family-card p {
+  margin: 0;
+  font-size: 13px;
+  line-height: 2;
+}
+
+.family-divider {
+  margin: 35px 0;
+  text-align: center;
+  font-family: 'Jua', sans-serif;
+  font-size: 25px;
+}
+
+.relation-story {
+  padding: 25px;
+  background: var(--cream);
+  border: 2px solid var(--brown);
+}
+
+.relation-story h3 {
+  margin: 0 0 15px;
+  font-family: 'Jua', sans-serif;
+  font-size: 23px;
+}
+
+.story-step {
+  display: flex;
+  gap: 15px;
+  padding: 12px 0;
+  border-bottom: 1px dashed rgba(48,37,43,.4);
+}
+
+.story-step:last-child {
+  border-bottom: none;
+}
+
+.story-step b {
+  min-width: 65px;
+  font-family: 'Jua', sans-serif;
+  font-size: 13px;
+}
+
+.story-step span {
+  font-size: 12px;
+  line-height: 1.9;
+}
+
+.final-copy {
+  margin-top: 45px;
+  text-align: center;
+  font-family: 'Jua', sans-serif;
+  font-size: clamp(19px, 4vw, 28px);
+  line-height: 1.6;
+}
+
+.final-copy span {
+  background: var(--yellow);
+  padding: 2px 7px;
+}
+
+/* FOOTER */
+footer {
+  padding: 28px 15px;
+  background: var(--brown);
+  color: var(--cream);
+  text-align: center;
+  font-family: Arial, sans-serif;
+  font-size: 10px;
+  letter-spacing: 2px;
+}
+
+/* MOBILE */
+@media (max-width: 650px) {
+  nav {
+    gap: 17px;
+    padding: 12px 5px;
+  }
+
+  nav a {
+    font-size: 11px;
+  }
+
+  section {
+    padding: 65px 6%;
+  }
+
+  #cover {
+    min-height: auto;
+    padding: 55px 6% 60px;
+  }
+
+  .character-intro {
+    grid-template-columns: 1fr;
+    gap: 25px;
+  }
+
+  .character-photo {
+    width: 85%;
+    margin: auto;
+  }
+
+  .character-name {
+    font-size: 34px;
+  }
+
+  .mode-grid {
+    gap: 10px;
+  }
+
+  .mode-card {
+    padding: 8px;
+  }
+
+  .mode-card h3 {
+    font-size: 16px;
+  }
+
+  .mode-card p {
+    font-size: 11px;
+  }
+
+  .bg-block {
+    padding: 18px;
+  }
+
+  .bg-info {
+    grid-template-columns: 1fr;
+  }
+
+  .family-card {
+    padding: 18px;
+  }
+}
+</style>
+</head>
+
+<body>
+<div class="page">
+
+<nav>
+  <a href="#cover">COVER</a>
+  <a href="#character">CHARACTER</a>
+  <a href="#background">BACKGROUND</a>
+  <a href="#relationship">RELATIONSHIP</a>
+</nav>
+
+<!-- COVER -->
+<section id="cover">
+  <div class="cover-top">2027 · ROMANTIC COMEDY</div>
+  <div class="cover-sticker">NEW STORY!</div>
+
+  <div class="cover-image">
+                <img
+                    class="character-image"
+                    src="images/1.png"
+                    alt="1"
+                >
+  </div>
+
+  <h1 class="cover-title">불량 미남과<br>은밀한 한집살이</h1>
+  <div class="cover-subtitle">
+    학교에서는 모르는 사이, 집에서는 한 지붕 아래.
+  </div>
+
+  <div class="cover-bottom">
+    SECRET ROOMMATE · 2027
+  </div>
+</section>
+
+<!-- CHARACTER -->
+<section id="character">
+  <div class="section-label">01 · CHARACTER</div>
+  <h2 class="section-title">그 남자의 <span>두 얼굴</span></h2>
+
+  <div class="character-intro">
+    <div class="character-photo">
+                <img
+                    class="character-image"
+                    src="images/2.png"
+                    alt="2"
+                >
+      <div class="photo-caption">청운제국고등학교 2학년 3반</div>
+    </div>
+
+    <div>
+      <div class="character-name">
+        <small>THE TROUBLEMAKER?</small>
+        강도윤
+      </div>
+
+      <div class="character-meta">
+        <div><b>AGE</b> 18세</div>
+        <div><b>HEIGHT</b> 185cm / 74kg</div>
+        <div><b>SCHOOL</b> 청운제국고등학교 2학년 3반</div>
+        <div><b>TYPE</b> INTP · 5w6 · Chaotic Good</div>
+      </div>
+
+      <div class="character-desc">
+        붉은 머리와 날카로운 금안, 불량한 분위기의 미남.
+        학교에서는 무뚝뚝하고 까칠한 태도 탓에 유명한 문제아 취급을 받는다.
+        하지만 실제로는 싸움 한 번 해본 적 없는 평화주의자.
+        <br><br>
+        타인에게 무관심하고 귀찮은 일은 질색한다.
+        특히 자신의 사생활을 캐묻는 사람을 싫어한다.
+        겉보기와 달리 낯을 심하게 가리는 편.
+      </div>
+
+      <div style="margin-top:15px;">
+        <span class="tag">무뚝뚝함</span>
+        <span class="tag">낯가림</span>
+        <span class="tag">평화주의자</span>
+        <span class="tag">은근한 허당</span>
+      </div>
+    </div>
+  </div>
+
+  <h3 class="mode-title">SCHOOL MODE <span>VS</span> HOME MODE</h3>
+
+  <div class="mode-grid">
+    <div class="mode-card">
+                <img
+                    class="character-image"
+                    src="images/4.png"
+                    alt="4"
+                >
+      <h3>01. 학교의 강도윤</h3>
+      <p>
+        느슨한 넥타이, 풀어헤친 셔츠, 주머니에 찔러 넣은 손.
+        다가가기 어려운 분위기의 유명한 불량 미남.
+      </p>
+    </div>
+
+    <div class="mode-card">
+                <img
+                    class="character-image"
+                    src="images/3.png"
+                    alt="3"
+                >
+      <h3>02. 집에서의 강도윤</h3>
+      <p>
+        애니메이션 후드티와 캐릭터 슬리퍼.
+        한정판 굿즈와 피규어를 소중히 다루는 진성 오타쿠.
+      </p>
+    </div>
+  </div>
+
+  <div class="secret-note">
+    ⚠ WARNING ⚠<br>
+    학교에서의 모습만 보고 판단하지 말 것.<br>
+    그의 방에는 절대 들키면 안 되는 비밀이 있다.
+  </div>
+</section>
+
+<!-- BACKGROUND -->
+<section id="background">
+  <div class="section-label">02 · BACKGROUND</div>
+  <h2 class="section-title">두 사람의 <span>생활 반경</span></h2>
+
+  <div class="bg-block">
+    <div class="bg-heading">
+      <div class="bg-number">01</div>
+      <h3>청운제국고등학교</h3>
+    </div>
+
+    <p>
+      서울 외곽에 위치한 명문 사립고등학교.
+      정치인과 대기업 임원, 유력 사업가 등 사회 상류층 자녀들이 주로 재학한다.
+      고풍스러운 석조 건물과 넓은 교정, 화려한 부대시설을 갖추고 있다.
+    </p>
+
+    <p>
+      집안의 배경과 재력이 학생들 사이의 보이지 않는 서열을 만들기도 한다.
+      소문과 평판은 빠르게 퍼지고, 작은 사건도 학생들 사이에서 과장되곤 한다.
+    </p>
+
+    <div class="bg-info">
+      <div class="info-cell">
+        <b>학교 분위기</b>
+        <span>명문 사립 · 상류층 자제 · 은근한 파벌과 서열</span>
+      </div>
+      <div class="info-cell">
+        <b>강도윤의 평판</b>
+        <span>무서운 인상과 까칠한 태도로 유명한 불량 미남</span>
+      </div>
+      <div class="info-cell">
+        <b>현재 상황</b>
+        <span>ⓤ의 집안 사정이 알려지며 주변의 수군거림과 괴롭힘이 시작됨</span>
+      </div>
+      <div class="info-cell">
+        <b>두 사람의 학교생활</b>
+        <span>서로 아는 사이가 아닌 것처럼 행동한다.</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="bg-block">
+    <div class="bg-heading">
+      <div class="bg-number">02</div>
+      <h3>한남동 저택</h3>
+    </div>
+
+    <p>
+      강건무의 소유인 고급 단독주택.
+      대지 104평 규모로 지하 2층부터 지상 3층, 옥상까지 이어지는 구조다.
+      엘리베이터가 설치되어 있으며 상주 관리 인력은 총 3명.
+    </p>
+
+    <p>
+      강건무의 잦은 해외 출장 탓에 집이 비는 날이 많다.
+      덕분에 도윤과 ⓤ가 집에서 마주치는 시간이 꽤 많아진다.
+    </p>
+
+    <div class="floor-list">
+      <div class="floor">
+        <b>ROOFTOP</b>
+        <span>도심 전망을 감상할 수 있는 테라스</span>
+      </div>
+      <div class="floor">
+        <b>3F</b>
+        <span>강도윤의 방 · ⓤ의 방 · 공용 복도 욕실</span>
+      </div>
+      <div class="floor">
+        <b>2F</b>
+        <span>강건무와 윤은주의 침실 · ⓤ의 부모님 방 · 서재</span>
+      </div>
+      <div class="floor">
+        <b>1F</b>
+        <span>거실 · 대형 주방 및 다이닝룸 · 게스트룸 · 정원</span>
+      </div>
+      <div class="floor">
+        <b>B1</b>
+        <span>창고 및 다목적 공간</span>
+      </div>
+      <div class="floor">
+        <b>B2</b>
+        <span>전용 주차장</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- RELATIONSHIP -->
+<section id="relationship">
+  <div class="section-label">03 · RELATIONSHIP</div>
+  <h2 class="section-title">한집에 살게 된 <span>이유</span></h2>
+
+  <div class="description">
+    서로 다른 두 가족. 오래전부터 이어진 인연이 뜻밖의 동거로 이어졌다.
+  </div>
+
+  <h3 class="family-title">KANG FAMILY · 강씨 가족</h3>
+
+  <div class="family-card">
+    <div class="role">FATHER · 49 YEARS OLD</div>
+    <h3>강건무</h3>
+    <p>
+      태성건설 회장. 호탕하고 의리를 중시하는 성격으로,
+      사업에서는 냉철하지만 가족과 은인에게는 아낌없이 베푸는 편이다.
+      젊은 시절 사업이 어려웠을 때 해길에게 큰 도움을 받았다.
+      최근 아들의 인간관계를 걱정하던 중, 은인의 가족을 저택으로 초대한다.
+    </p>
+  </div>
+
+  <div class="family-card">
+    <div class="role">MOTHER · 47 YEARS OLD</div>
+    <h3>윤은주</h3>
+    <p>
+      엘룸인테리어 회장. 우아하고 세련된 커리어 우먼.
+      단정하고 품위 있는 인상이지만 여전히 소녀 같은 감성을 간직하고 있다.
+    </p>
+  </div>
+
+  <h3 class="family-title">ⓤ'S FAMILY · ⓤ의 가족</h3>
+
+  <div class="family-card">
+    <div class="role">FATHER · 48 YEARS OLD</div>
+<h3>
+  해길
+  <small style="font-size:10px; color:#A17D8B; font-family:'Gowun Dodum',sans-serif; font-weight:normal;">
+    * 성은 유저의 성을 따릅니다!
+  </small>
+</h3>
+    <p>
+      따뜻하고 의리 있는 성격의 소유자.
+      사람을 너무 쉽게 믿는 순진한 면이 있으며, 낙천적이고 긍정적이다.
+      과거 강건무가 사업으로 어려움을 겪던 시절 그를 도왔다.
+      현재는 사업 실패 이후 새로운 사업 아이템을 찾으며 바쁘게 지내고 있다.
+    </p>
+  </div>
+
+  <div class="family-card">
+    <div class="role">MOTHER · 46 YEARS OLD</div>
+    <h3>이채정</h3>
+    <p>
+      시원시원하고 현실적인 성격.
+      생활력이 강하고 가족을 아끼는 마음이 크다.
+      갑작스럽게 저택에 신세를 지게 된 것을 미안해하며,
+      고마운 마음을 음식으로 표현하는 편이다. 음식은 늘 넉넉하게 만든다.
+    </p>
+  </div>
+
+  <div class="family-divider">✳ ✳ ✳</div>
+
+  <div class="relation-story">
+    <h3>HOW IT ALL BEGAN</h3>
+
+    <div class="story-step">
+      <b>PAST</b>
+      <span>
+        과거 강건무가 사업 초기 어려움을 겪던 시절,
+        해길은 조건 없이 그에게 도움을 건넸다.
+      </span>
+    </div>
+
+    <div class="story-step">
+      <b>CRISIS</b>
+      <span>
+        시간이 흘러 해길의 가족은 사기와 사업 실패로 경제적 어려움을 겪게 된다.
+        가족이 머물 곳마저 막막해진 상황.
+      </span>
+    </div>
+
+    <div class="story-step">
+      <b>OFFER</b>
+      <span>
+        과거의 은혜를 잊지 않은 강건무는 해길의 가족에게
+        자신의 저택에서 함께 지내자고 제안한다.
+        조건은 없다. 그저 편하게 지내라는 말뿐.
+      </span>
+    </div>
+
+    <div class="story-step">
+      <b>NOW</b>
+      <span>
+        그렇게 한집에서 살게 된 두 사람.
+        학교에서는 모르는 사이인 척하지만,
+        집에서는 도윤의 은밀한 취미까지 알고 있는 사이가 되었다.
+      </span>
+    </div>
+  </div>
+
+  <div class="final-copy">
+    학교에서는 남남.<br>
+    집에서는 <span>비밀을 공유하는 룸메이트.</span><br>
+    과연 무사히 졸업할 수 있을까?
+  </div>
+</section>
+
+<footer>
+  SECRET ROOMMATE · 2027<br>
+  A ROMANTIC COMEDY STORY
+</footer>
+
+</div>
+</body>
+</html>
