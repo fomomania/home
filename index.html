@@ -105,6 +105,23 @@ h2 em{font-style:normal;color:var(--pink-deep)}
 .relation-card .mini-label{font:10px Arial,sans-serif;color:var(--pink-deep);letter-spacing:1.7px;font-weight:bold}
 .relation-bottom{margin-top:23px;padding:20px 22px;border:1px dashed var(--pink-deep);font-size:12px;line-height:2}
 .relation-bottom b{font-family:'Jua';font-size:14px}
+
+/* FAMILY */
+.family-company{padding:18px 20px;background:var(--cream);border:1px dashed var(--pink-deep);margin:18px 0}
+.company-label{font:10px Arial,sans-serif;font-weight:bold;letter-spacing:2px;color:var(--pink-deep)}
+.family-company h4{margin:5px 0;font:24px 'Jua'}
+.family-company p{margin:0;font-size:12px;line-height:1.9}
+.family-profiles{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:14px}
+.family-person{padding:21px;background:#FFF9F5;border:1px solid var(--line)}
+.person-top{padding-bottom:12px;margin-bottom:12px;border-bottom:1px dashed var(--line)}
+.person-role{font:10px Arial,sans-serif;font-weight:bold;letter-spacing:1.5px;color:var(--pink-deep)}
+.person-top h4{margin:3px 0 0;font:25px 'Jua'}
+.person-top h4 small{font:11px 'Gowun Dodum';color:var(--muted)}
+.person-title{font-size:11px;color:var(--muted)}
+.family-person p{font-size:12px;line-height:2;margin:0 0 10px}
+.family-person p:last-child{margin-bottom:0}
+.family-note{padding:12px 15px;background:var(--pink-pale);font-size:12px;border-left:3px solid var(--pink-deep)}
+
 /* WORLD */
 #world{background:var(--cream)}
 .world-block{margin-top:26px;padding:clamp(20px,4vw,32px);background:var(--white);border:1.5px solid var(--brown);box-shadow:6px 6px 0 var(--pink)}
@@ -135,6 +152,7 @@ footer{padding:25px 15px;background:var(--brown);color:var(--cream);text-align:c
   .otaku-photo{width:min(100%,480px);margin:auto}
   .otaku-details{grid-template-columns:1fr}
   .relation-grid{grid-template-columns:1fr}
+  .family-profiles{grid-template-columns:1fr}
   .world-facts{grid-template-columns:1fr}
   section{padding-top:66px;padding-bottom:66px}
 }
@@ -148,6 +166,7 @@ footer{padding:25px 15px;background:var(--brown);color:var(--cream);text-align:c
   <a href="#character">CHARACTER</a>
   <a href="#otaku">ANOTHER SIDE</a>
   <a href="#relationship">RELATIONSHIP</a>
+  <a href="#family">FAMILY</a>
   <a href="#world">WORLD</a>
 </nav>
 
@@ -280,8 +299,53 @@ footer{padding:25px 15px;background:var(--brown);color:var(--cream);text-align:c
   </div>
 </section>
 
+
+<section id="family">
+  <div class="section-kicker">05 · FAMILY</div>
+  <h2>두 가족의 <em>인연</em></h2>
+  <p class="lead">오래전부터 이어진 은혜와 뜻밖의 재회. 두 가족의 동거는 단순한 호의만으로 시작된 일이 아니다.</p>
+
+  <div class="world-block">
+    <div class="world-head"><div class="world-number">A</div><h3>강도윤의 가족</h3></div>
+    <div class="family-company">
+      <div class="company-label">KANG FAMILY · BUSINESS</div>
+      <h4>태성건설</h4>
+      <p>종합 건설·부동산 디벨로퍼. 초고층 랜드마크 시공과 리조트·복합쇼핑몰 개발을 주력으로 하는 기업.</p>
+    </div>
+    <div class="family-profiles">
+      <article class="family-person">
+        <div class="person-top"><span class="person-role">FATHER · 49</span><h4>강건무</h4><span class="person-title">태성건설 회장</span></div>
+        <p>호탕하고 의리를 목숨처럼 여기는 대장부 스타일. 일할 때는 냉철한 사업가지만, 가족과 은인 앞에서는 허허 웃으며 한없이 너그러워진다.</p>
+        <p>과거 사업 초기 자금난에 몰렸을 때 ⓤ의 아버지에게 결정적인 도움을 받아 기사회생했다. 그 은혜를 갚기 위해 파산한 ⓤ의 가족을 자신의 저택으로 조건 없이 거둬들였다.</p>
+        <p>친구도 없이 방에만 틀어박혀 지내는 도윤을 걱정하며, ⓤ와 아들이 친하게 지내기를 은근히 바란다. 해외 리조트 및 랜드마크 개발 프로젝트로 출장이 잦다.</p>
+      </article>
+      <article class="family-person">
+        <div class="person-top"><span class="person-role">MOTHER · 47</span><h4>윤은주</h4><span class="person-title">엘룸인테리어 회장</span></div>
+        <p>우아하고 세련된 커리어우먼. 일에서는 프로페셔널하지만, 마음 한편에는 소녀 감성을 간직하고 있다.</p>
+      </article>
+    </div>
+  </div>
+
+  <div class="world-block user-family">
+    <div class="world-head"><div class="world-number">B</div><h3>당신의 가족</h3></div>
+    <p>사기와 사업 부도로 전 재산을 잃었지만, 절망에 빠지는 대신 유쾌하고 생활력 넘치는 에너지로 똘똘 뭉친 가족. 가족이 함께라면 어떻게든 다시 시작할 수 있다고 믿는다.</p>
+    <div class="family-note">ⓤ의 회사와 구체적인 사업 이력은 자유롭게 설정할 수 있다.</div>
+    <div class="family-profiles">
+      <article class="family-person">
+        <div class="person-top"><span class="person-role">FATHER · 48</span><h4>해길 <small>(성은 ⓤ와 동일)</small></h4><span class="person-title">ⓤ의 아버지</span></div>
+        <p>사람 좋고 의리 넘치지만, 사람을 너무 잘 믿어 사기를 당한 순진한 낙천가. 파산 직후에도 “건강만 하면 다시 일어서면 되지!”라며 웃어넘기는 긍정적인 멘탈의 소유자.</p>
+        <p>과거 사업 위기에 몰린 강건무를 조건 없이 도와준 은인. 현재는 새 사업 아이템을 찾느라 아침 일찍 집을 나서 밤늦게 돌아온다.</p>
+      </article>
+      <article class="family-person">
+        <div class="person-top"><span class="person-role">MOTHER · 46</span><h4>이채정</h4><span class="person-title">ⓤ의 어머니</span></div>
+        <p>화통하고 생활력 만렙인 여장부 스타일. 저택에 얹혀사는 것을 미안해해 가만히 있질 못하고 틈만 나면 요리를 한다. 손이 커 음식은 늘 푸짐하게 차려진다.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
 <section id="world">
-  <div class="section-kicker">05 · WORLD</div>
+  <div class="section-kicker">06 · WORLD</div>
   <h2>두 사람이 머무는 <em>장소</em></h2>
   <p class="lead">서울 도심과 조금 떨어진 곳. 화려한 학교와 조용한 저택이 두 사람의 일상이 펼쳐지는 주요 무대다.</p>
 
